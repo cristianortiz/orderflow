@@ -1,0 +1,13 @@
+infra/bootstrap/.
+
+# Terraform local data and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local variable files may contain account-specific or sensitive values
+*.tfvars
+*.tfvars.json
