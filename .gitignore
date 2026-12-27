@@ -11,3 +11,7 @@ crash.*.log
 # Local variable files may contain account-specific or sensitive values
 *.tfvars
 *.tfvars.json
+
+# Generated Go coverage and Lambda build artifacts
+/coverage.out
+/infra/envs/dev/dist/
