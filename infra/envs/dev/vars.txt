@@ -1,0 +1,5 @@
+aws_account_id = "833068513466"
+cognito_client_id = "36sa0bb4sn1de6amcg2bcogf2n"
+cognito_issuer = "https://cognito-idp.us-east-2.amazonaws.com/us-east-2_1fhfctTyl"
+orders_api_url = "https://eb4klrgiyb.execute-api.us-east-2.amazonaws.com/"
+orders_table_name = "orderflow-dev-orders"
