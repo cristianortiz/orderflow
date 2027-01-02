@@ -2,20 +2,33 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"log"
+	"os"
+	"strings"
 
 	"github.com/aws/aws-lambda-go/lambda"
+	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
+
+	"github.com/cristianortiz/orderflow/internal/orders"
+	"github.com/cristianortiz/orderflow/internal/transport/apigateway"
 )
 
-func handler(_ context.Context, _ json.RawMessage) (map[string]string, error) {
-	log.Print("orders-api invoked")
-	return map[string]string{
-		"service": "orders-api",
-		"status":  "ok",
-	}, nil
-}
-
 func main() {
-	lambda.Start(handler)
+	ctx := context.Background()
+	cfg, err := config.LoadDefaultConfig(ctx)
+	if err != nil {
+		log.Fatalf("load AWS configuration: %v", err)
+	}
+
+	tableName := strings.TrimSpace(os.Getenv("ORDERS_TABLE_NAME"))
+	if tableName == "" {
+		log.Fatal("ORDERS_TABLE_NAME must be set")
+	}
+
+	client := dynamodb.NewFromConfig(cfg)
+	store := orders.NewDynamoDBStore(client, tableName)
+	handler := apigateway.NewHandler(store)
+
+	lambda.Start(handler.Handle)
 }

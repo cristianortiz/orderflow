@@ -22,10 +22,16 @@ resource "aws_lambda_function" "orders_api" {
   memory_size = 128
   timeout     = 10
 
-  # Crea primero los permisos de logs y el log group para que estén listos al
+  # Crea primero los permisos de logs, el log group y los permisos de DynamoDB para que estén listos al
   # inicializar la función.
   depends_on = [
     aws_iam_role_policy_attachment.orders_api_basic_execution,
     aws_cloudwatch_log_group.orders_api,
+    aws_iam_role_policy.orders_api_dynamodb,
   ]
+  environment {
+    variables = {
+      ORDERS_TABLE_NAME = aws_dynamodb_table.orders.name
+    }
+  }
 }
